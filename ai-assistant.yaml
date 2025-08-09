@@ -1,0 +1,13 @@
+enabled: true
+
+# OpenAI-compatible endpoint and credentials
+openai_api_key: ''
+openai_base_url: 'https://api.openai.com'  # For Azure OpenAI with compatibility endpoint, put your base here
+
+# Model + generation tuning
+model: gpt-5-mini
+temperature: 0.2
+max_tokens: 220
+
+# Reading time (words per minute)
+reading_wpm: 220

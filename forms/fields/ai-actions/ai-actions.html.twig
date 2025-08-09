@@ -1,0 +1,25 @@
+{% extends "forms/field.html.twig" %}
+{% set field = field|merge({ validate: field.validate|merge({ type: 'ignore' }) }) %}
+{% set uid = 'ai-actions-' ~ random() %}
+
+{% block input %}
+<div id="{{ uid }}" class="ai-actions-field" data-route="{{ admin.route ?: page.route }}">
+  <div class="button-bar" style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;">
+    <button class="button" type="button" data-ai="description">Generate Description</button>
+    <button class="button" type="button" data-ai="keywords">Generate Keywords</button>
+    <button class="button" type="button" data-ai="readingtime">Calc Reading Time</button>
+	<button type="button" class="button" data-ai="lead">
+  <i class="fa fa-magic"></i> Generate Lead
+</button>
+    <span class="ai-actions-status" style="margin-left:.5rem;"></span>
+  </div>
+
+  <div class="ai-debug" style="margin-top:.75rem;">
+    <pre class="ai-debug-log"
+         style="max-height:340px;overflow:auto;padding:.5rem;border:1px solid var(--theme-border-color,#ddd);border-radius:6px;background:#111;color:#0f0;white-space:pre-wrap;font-size:11px;"></pre>
+  </div>
+</div>
+
+{# Load our external JS (defer) #}
+{% do assets.addJs('plugin://ai-assistant/js/ai-actions.js', { loading: 'defer' }) %}
+{% endblock %}

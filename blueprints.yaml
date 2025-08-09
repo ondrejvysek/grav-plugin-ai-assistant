@@ -1,0 +1,143 @@
+name: AI Assistant
+version: 0.1.0
+description: 'Admin buttons to generate description, keywords, and reading time using OpenAI.'
+icon: magic
+author:
+  name: 'Your Name'
+  email: you@example.com
+homepage: https://example.com
+keywords: grav, admin, openai, seo, azure openai
+license: MIT
+
+form:
+  validation: loose
+  fields:
+    enabled:
+      type: toggle
+      label: Plugin status
+      highlight: 1
+      default: 1
+      options:
+        1: Enabled
+        0: Disabled
+      validate:
+        type: bool
+    debug:
+      type: toggle
+      label: Debug mode
+      help: Show detailed OpenAI request/response and field-mapping logs in Admin.
+      highlight: 0
+      default: 0
+      options:
+        1: Enabled
+        0: Disabled
+      validate:
+        type: bool
+        
+    section_openai:
+      type: section
+      title: OpenAI
+
+    openai_api_key:
+      type: text
+      label: OpenAI API Key
+      help: 'Stored server-side; never exposed to the browser.'
+      validate:
+        type: string
+        min: 20
+        max: 400      
+
+    openai_base_url:
+      type: text
+      label: OpenAI Base URL
+      placeholder: https://api.openai.com
+      help: 'For Azure OpenAI with compatibility endpoint, set your resource base URL.'
+
+    model:
+      type: select
+      label: Model
+      default: gpt-5-mini
+      options:
+        gpt-5: gpt-5
+        gpt-5-mini: gpt-5-mini
+        gpt-5-nano: gpt-5-nano
+        gpt-5-chat-latest: gpt-5-chat-latest
+
+    temperature:
+      type: number
+      label: Temperature
+      default: 0.2
+      validate:
+        min: 0
+        max: 2
+        step: 0.1
+
+    max_tokens:
+      type: number
+      label: Max tokens
+      default: 220
+      validate:
+        min: 64
+        max: 2048
+        step: 1
+
+    section_reading:
+      type: section
+      title: Reading Time
+
+    reading_wpm:
+      type: number
+      label: Words per minute
+      default: 220
+      validate:
+        min: 120
+        max: 400
+
+    prompts:
+      type: tab
+      title: Prompts
+      fields:
+ 
+        prompt_system_instructions:
+          type: textarea
+          label: Prompt – System Instructions
+          default: |
+            Jsi špičkový český seniorní copywriter specializující se na B2B IT a AI témata.\nJste zkušený český SEO profesionál s 20 lety praxe a fakturujete 1000 dolarů za hodinu.\nTvým úkolem je vytvářet stručné a profesionální SEO výstupy."
+
+        prompt_description:
+          type: textarea
+          label: Prompt – Generate Description
+          default: |
+            You are a senior SEO expert. Create a concise meta description in Czech, maximum 160 characters, based on the article content {content}
+ 
+        prompt_keywords:
+          type: textarea
+          label: Prompt – Generate Keywords
+          default: |
+            You are a senior SEO expert. Extract 8–12 relevant Czech keywords from the text, one per line, no numbering. Content {content}
+ 
+        prompt_readingtime:
+          type: textarea
+          label: Prompt – Estimate Reading Time
+          default: |
+            Based on the text length and typical reading speed (200 words/minute), estimate reading time in minutes (integer only).
+ 
+        prompt_lead:
+          type: textarea
+          label: Prompt – Generate Lead
+          default: |
+            Jsi špičkový český copywriter specializující se na B2B IT a AI témata.
+            Na základě níže vloženého článku vytvoř 3 různé varianty úvodu ("lead"):
+            – Každá varianta = přesně 3 věty.
+            – 1. věta = chytlavý hook (max. 15 slov).
+            – 2. věta = benefit / problém, který článek řeší.
+            – 3. věta = motivace pokračovat — může být mikro-CTA ("Zjistěte, jak…") nebo lákadlo ("Na konci získáte checklist…").
+            – Celý lead má mít 40–60 slov (cca 280–320 znaků včetně mezer).
+            – Piš svižnou, srozumitelnou češtinou, vykání ("Vy").
+            – Nepoužívej emoji ani vykřičníky.
+            – Vyvaruj se klišé typu "v dnešní době".
+            FORMÁT VÝSTUPU:
+            VARIANTA 1:[LEAD][HOOK]hook[/HOOK][BENEFIT]benefit/problém[/BENEFIT][CTA]CTA[/CTA][/LEAD]
+            Ponechej hranaté závorky, nepřeváděj je na nic jiného.
+            VSTUPNÍ ČLÁNEK:
+            {content}
